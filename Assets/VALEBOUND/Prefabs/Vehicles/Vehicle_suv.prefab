@@ -12,9 +12,9 @@ GameObject:
   - component: {fileID: 849104867329217929}
   - component: {fileID: 7628448991301405950}
   - component: {fileID: 8588487671369968058}
-  - component: {fileID: 6247896748269309781}
-  - component: {fileID: 3131971807268944636}
-  - component: {fileID: 4282892786037282771}
+  - component: {fileID: 6422076656991740066}
+  - component: {fileID: 482585924193363668}
+  - component: {fileID: 2480021699455200763}
   - component: {fileID: 6914038098758338805}
   m_Layer: 0
   m_Name: Vehicle_suv
@@ -116,7 +116,7 @@ MonoBehaviour:
   hornSource: {fileID: 0}
   enginePitchMin: 0.8
   enginePitchMax: 2.2
---- !u!114 &6247896748269309781
+--- !u!114 &6422076656991740066
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -125,10 +125,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 1726117518581683099}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 0}
+  m_Script: {fileID: 11500000, guid: 36088fb7509cbffc08874e7f22a0300f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!114 &3131971807268944636
+--- !u!114 &482585924193363668
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -137,7 +137,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 1726117518581683099}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 0}
+  m_Script: {fileID: 11500000, guid: c6dcfabc15764838ca525cea418a1e3a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   cruiseSpeedKph: 42
@@ -147,7 +147,7 @@ MonoBehaviour:
   vehicleMask:
     serializedVersion: 2
     m_Bits: 4294967295
---- !u!114 &4282892786037282771
+--- !u!114 &2480021699455200763
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

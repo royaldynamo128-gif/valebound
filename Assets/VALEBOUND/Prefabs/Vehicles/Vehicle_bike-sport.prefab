@@ -12,8 +12,8 @@ GameObject:
   - component: {fileID: 4369139448879106530}
   - component: {fileID: 1847072480363843483}
   - component: {fileID: 6060005372326145919}
-  - component: {fileID: 6583331693416742127}
-  - component: {fileID: 1337013670157949901}
+  - component: {fileID: 3284323472295438478}
+  - component: {fileID: 7845317605218268961}
   - component: {fileID: 1265426372527215825}
   - component: {fileID: 711278337891396346}
   m_Layer: 0
@@ -117,7 +117,7 @@ MonoBehaviour:
   hornSource: {fileID: 0}
   enginePitchMin: 0.8
   enginePitchMax: 2.2
---- !u!114 &6583331693416742127
+--- !u!114 &3284323472295438478
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -126,10 +126,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 4408023574817914968}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 0}
+  m_Script: {fileID: 11500000, guid: 36088fb7509cbffc08874e7f22a0300f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!114 &1337013670157949901
+--- !u!114 &7845317605218268961
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -138,7 +138,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 4408023574817914968}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 0}
+  m_Script: {fileID: 11500000, guid: c6dcfabc15764838ca525cea418a1e3a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   cruiseSpeedKph: 42

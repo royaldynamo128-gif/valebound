@@ -1,1 +1,18 @@
 vehicleId,displayName,price,unlockStory
+ambulance,Rescue Rig,4200,5
+bike,Trailblazer,900,-1
+bike-sport,Swift Line,2400,3
+delivery,Boxline Delivery,2800,4
+firetruck,Emberwatch Pumper,5600,8
+garbage,Binhorse,3400,6
+hatchback,Springs Hatch,1800,-1
+police,Patrol Interceptor,4800,5
+race,Comet Racer,9500,7
+race-future,Ion X,14000,9
+sedan,Valley Sedan,0,-1
+sedan-sports,Aurora GT,6500,4
+suv,Ridge SUV,3200,2
+suv-luxury,Foundry Executive,5200,7
+taxi,Meridian Cab,2600,-1
+truck,Haulmaster,4000,6
+van,Cargo Van,2500,1

@@ -3,47 +3,7 @@ using UnityEngine;
 
 namespace Valebound.Vehicle
 {
-    /// <summary>
-    /// Data-only description of a vehicle class. Created as ScriptableObjects by
-    /// the editor PrefabBuilder from real model names in the Car Kit.
-    /// </summary>
-    [CreateAssetMenu(fileName = "VehicleDef", menuName = "VALEBOUND/Vehicle Definition")]
-    public class VehicleDef : ScriptableObject
-    {
-        [Header("Identity")]
-        public string vehicleId = "sedan";
-        public string displayName = "Sedan";
-        public VehicleClass vehicleClass = VehicleClass.Sedan;
-        public Sprite icon;
-
-        [Header("Dynamics")]
-        public float maxSpeedKph = 130f;
-        public float reverseSpeedKph = 30f;
-        public float acceleration = 9f;          // m/s^2
-        public float braking = 16f;
-        public float steeringDegPerSec = 75f;
-        public float gripFactor = 0.92f;
-        public float downforce = 1.2f;
-        public float suspensionHeight = 0.28f;
-        public float bodyTiltRoll = 4f;          // cosmetic body roll degrees
-
-        [Header("Model")]
-        public GameObject modelPrefab;
-        public bool isBike;                    // bike dynamics: no reverse accel, stronger yaw, lighter grip
-
-        [Header("Economy")]
-        public int price = 0;
-        public int unlockMissionIndex = -1;      // story mission that unlocks it (-1 = start)
-
-        [Header("Audio")]
-        public AudioClip engineStart;
-        public AudioClip engineLoop;
-        public AudioClip horn;
-    }
-
-    public enum VehicleClass { Sedan, Van, Sports, Pickup, Bus, Motorcycle }
-
-    /// <summary>
+/// <summary>
     /// Arcade vehicle physics on a single Rigidbody: force-accel, steer-by-yaw,
     /// visual suspension/wheel spin/steer visuals, damage & audio.
     /// Drivable by both player (via TouchInputHub vehicle controls) and AI (traffic).
@@ -362,93 +322,6 @@ namespace Valebound.Vehicle
             {
                 Systems.AudioManager.Instance.PlayOneShot3D("sfx/vehicle/horn", transform.position, 0.8f);
             }
-        }
-    }
-
-    /// <summary>
-    /// Player-facing vehicle wrapper: enter/exit choreography, control binding,
-    /// camera mode switch, HUD hookup. Bikes also show/hide their rider rig.
-    /// </summary>
-    public class PlayerVehicle : MonoBehaviour
-    {
-        private VehicleController vc;
-        private PlayerController player;
-        private bool occupied;
-        private Transform riderSlot;
-        private bool isBike;
-
-        public bool IsOccupied => occupied;
-        public VehicleController Controller => vc;
-        public bool IsBike => isBike;
-
-        private void Awake()
-        {
-            vc = GetComponent<VehicleController>();
-        }
-
-        /// <summary>Editor VehicleRosterBuilder injects the bike rider seat here.</summary>
-        public void SetRiderSlot(Transform slot) => riderSlot = slot;
-        public void SetIsBike(bool bike) => isBike = bike;
-
-        public void Enter(PlayerController p)
-        {
-            if (occupied || vc == null) return;
-            occupied = true;
-            player = p;
-            p.InVehicle = true;
-            p.gameObject.SetActive(false);
-            vc.SetPlayerDriven(true);
-            // bike: rider model on (player capsule hidden anyway)
-            if (riderSlot != null) riderSlot.gameObject.SetActive(true);
-            GameManager.Instance?.NotifyVehicleEntered(this);
-            if (player.CameraRig != null)
-            {
-                player.CameraRig.Bind(vc.transform);
-                player.CameraRig.SetVehicleMode(true);
-                player.CameraRig.SnapBehind(vc.transform.eulerAngles.y);
-            }
-            Systems.AudioManager.Instance?.PlayOneShot3D("sfx/vehicle/door", transform.position, 0.8f);
-            if (MissionManager.Instance != null)
-                MissionManager.Instance.NotifyVehicleEntered(vc.Def != null ? vc.Def.vehicleId : "");
-        }
-
-        public void EjectOccupant(bool silent = false)
-        {
-            if (!occupied || player == null) { occupied = false; return; }
-            Vector3 exitPos = transform.position + transform.right * 1.9f + Vector3.up * 0.4f;
-            // smarter exit: try sidewalk side, fall back to right, then behind
-            if (Physics.Raycast(transform.position + Vector3.up * 0.6f, transform.right, 1.6f))
-                exitPos = transform.position - transform.right * 1.9f + Vector3.up * 0.4f;
-            player.gameObject.SetActive(true);
-            player.Teleport(exitPos, false);
-            player.InVehicle = false;
-            vc.SetPlayerDriven(false);
-            if (riderSlot != null) riderSlot.gameObject.SetActive(false);
-            if (player.CameraRig != null)
-            {
-                player.CameraRig.Bind(player.transform);
-                player.CameraRig.SetVehicleMode(false);
-            }
-            if (!silent)
-            {
-                Systems.AudioManager.Instance?.PlayOneShot3D("sfx/vehicle/door", transform.position, 0.8f);
-            }
-            GameManager.Instance?.NotifyVehicleExited(this);
-            occupied = false;
-            player = null;
-        }
-
-        private void Update()
-        {
-            if (!occupied || player == null) return;
-
-            var hub = TouchInputHub.Instance;
-            if (hub == null) return;
-
-            // drive input: steering from joystick X, throttle from pedal (joystick Y as fallback)
-            float steer = hub.MoveInput.x;
-            float throttle = Mathf.Abs(hub.VehiclePedal) > 0.05f ? hub.VehiclePedal : hub.MoveInput.y;
-            vc.SetDriveInput(steer, throttle, hub.SprintHeld);
         }
     }
 }

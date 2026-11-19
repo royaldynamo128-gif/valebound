@@ -9,9 +9,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 0}
+  m_Script: {fileID: 11500000, guid: 8dbf242915f8ccdfb939e265e089448a, type: 3}
   m_Name: s05_blossom_picnic
-  m_EditorClassIdentifier: Valebound.Runtime:Valebound:MissionDef
+  m_EditorClassIdentifier: 
   missionId: s05_blossom_picnic
   title: The Blossom Picnic
   introText: Dr. Hale wants soil samples from all four biome cities for her climate

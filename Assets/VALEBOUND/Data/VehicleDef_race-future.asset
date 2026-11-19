@@ -9,9 +9,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 0}
+  m_Script: {fileID: 11500000, guid: 9d7774f45dc25ee51bf711a8b862ba26, type: 3}
   m_Name: VehicleDef_race-future
-  m_EditorClassIdentifier: Valebound.Runtime:Valebound.Vehicle:VehicleDef
+  m_EditorClassIdentifier: 
   vehicleId: race-future
   displayName: Ion X
   vehicleClass: 2

@@ -9,9 +9,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 0}
+  m_Script: {fileID: 11500000, guid: 8dbf242915f8ccdfb939e265e089448a, type: 3}
   m_Name: s03_frost
-  m_EditorClassIdentifier: Valebound.Runtime:Valebound:MissionDef
+  m_EditorClassIdentifier: 
   missionId: s03_frost
   title: Cold Chain
   introText: "Frostpeak's clinic is out of plasma. Officer Dana clears you an escort

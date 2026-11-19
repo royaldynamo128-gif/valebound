@@ -118,7 +118,7 @@ GameObject:
   - component: {fileID: 654544184637367699}
   - component: {fileID: 8535988865168885990}
   - component: {fileID: 1252097605958451361}
-  - component: {fileID: 285161416313111662}
+  - component: {fileID: 220062095567592700}
   m_Layer: 0
   m_Name: NameTag
   m_TagString: Untagged
@@ -205,7 +205,7 @@ TextMesh:
   m_Color:
     serializedVersion: 2
     rgba: 4294967295
---- !u!114 &285161416313111662
+--- !u!114 &220062095567592700
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -214,7 +214,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 5867371532117120515}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 0}
+  m_Script: {fileID: 11500000, guid: a861c9c265462ddfcadf0910b7b9f2be, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   textMesh: {fileID: 0}
