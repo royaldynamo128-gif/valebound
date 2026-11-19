@@ -97,7 +97,7 @@ namespace Valebound.EditorTools
                 scenes = SceneList,
                 locationPathName = Path.Combine("build", "Linux", "VALEBOUND.x86_64"),
                 target = BuildTarget.StandaloneLinux64,
-                options = BuildOptions.Development,
+                options = BuildOptions.None,
             };
             Directory.CreateDirectory(Path.Combine("build", "Linux"));
             var report = BuildPipeline.BuildPlayer(opts);

@@ -86,6 +86,7 @@ namespace Valebound.Systems
             var vel = particles.velocityOverLifetime;
             vel.enabled = true;
             vel.x = new ParticleSystem.MinMaxCurve(-swirl, swirl);
+            vel.y = new ParticleSystem.MinMaxCurve(0f, 0f);
             vel.z = new ParticleSystem.MinMaxCurve(-swirl, swirl);
 
             var sizeOverLife = particles.sizeOverLifetime;

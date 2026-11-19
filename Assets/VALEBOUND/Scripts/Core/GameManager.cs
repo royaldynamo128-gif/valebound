@@ -50,6 +50,7 @@ namespace Valebound
                 return;
             }
             Instance = this;
+            if (transform.parent != null) transform.SetParent(null);
             DontDestroyOnLoad(gameObject);
             Application.targetFrameRate = 60;
             QualitySettings.shadowDistance = 80f;
